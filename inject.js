@@ -11,8 +11,22 @@
   var DEFAULT_SCRIPT_URL =
     'https://pjenl.blackboard.com/bbcswebdav/institution/ECTOTEC/Profesorvirtual/profesorvirtual/script.js';
 
-  // Bloque que ya existiera (con el formato de la herramienta anterior o de esta).
-  var EXISTING_BLOCK = /\n  <script>\n    \/\/ Configuración del Profesor Virtual Widget[\s\S]*?<\/script>\n\n  <!-- Incluir el widget del Profesor Virtual[\s\S]*?<\/script>\n/;
+  // Bloque que ya existiera (con o sin la hoja de estilo de corrección móvil).
+  var EXISTING_BLOCK = /(?:\n  <style id="pv-mobile-fix">[\s\S]*?<\/style>)?\n  <script>\n    \/\/ Configuración del Profesor Virtual Widget[\s\S]*?<\/script>\n\n  <!-- Incluir el widget del Profesor Virtual[\s\S]*?<\/script>\n/;
+
+  // Corrige el widget en celulares: su contenedor ocupa todo el ancho inferior y
+  // bloquea los toques sobre los botones de Rise. Solo el búho y el chat reciben toques.
+  var MOBILE_FIX_CSS = [
+    '',
+    '  <style id="pv-mobile-fix">',
+    '    #pv-widget-container,#pv-chat-open-container,#pv-chat-bubble{pointer-events:none!important}',
+    '    #pv-widget-button,#pv-bubble-close,#pv-chat-window,#pv-buo-large-container{pointer-events:auto!important}',
+    '    @media (max-width:600px){',
+    '      #pv-widget-button{width:64px!important;height:64px!important}',
+    '      #pv-chat-bubble{bottom:72px!important;width:140px!important;padding:10px!important;font-size:13px!important}',
+    '    }',
+    '  </style>'
+  ].join('\n');
 
   // Evita que un valor escrito por el usuario cierre la etiqueta <script> antes de tiempo.
   function safeForScript(text) {
@@ -26,6 +40,7 @@
     // Sin contenido: deja el arreglo igual que la herramienta original ("[\n\n    ]").
     var docsBody = docs.trim() === '' ? '\n' : '\n' + docs.replace(/\s+$/, '') + '\n';
     return (
+      (opts.fixMobile ? MOBILE_FIX_CSS : '') +
       '\n  <script>\n' +
       '    // Configuración del Profesor Virtual Widget\n' +
       "    GLOBAL_COURSE_ID = '" + courseId + "';\n" +

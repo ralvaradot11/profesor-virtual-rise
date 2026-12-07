@@ -94,6 +94,12 @@
       <label for="docs">Documentos (GLOBAL_DOCUMENTS)</label>
       <textarea id="docs" spellcheck="false" placeholder="Déjalo vacío si no usas documentos"></textarea>
       <p class="hint">Se inserta tal cual dentro de los corchetes del arreglo, en JavaScript. Vacío = <code>[ ]</code>.</p>
+      <label style="display:flex;gap:8px;align-items:flex-start;font-weight:600">
+        <input id="fixMobile" type="checkbox" checked style="margin-top:5px">
+        <span>Corregir botones en celular
+          <span class="hint" style="display:block;font-weight:400">Evita que el búho bloquee los botones «Continuar» de Rise en pantallas pequeñas y lo hace un poco más chico.</span>
+        </span>
+      </label>
       <label for="url">URL del script del widget</label>
       <input id="url" type="text" autocomplete="off">
     </details>
@@ -183,7 +189,7 @@
 
   function process(file) {
     var row = addRow(file.name, 'Procesando…');
-    var opts = { courseId: $('courseId').value, documents: $('docs').value, scriptUrl: $('url').value.trim() };
+    var opts = { courseId: $('courseId').value, documents: $('docs').value, scriptUrl: $('url').value.trim(), fixMobile: $('fixMobile').checked };
     return JSZip.loadAsync(file).then(function (zip) {
       var path = PV.findIndexPath(Object.keys(zip.files));
       if (!path) throw new Error('No se encontró index.html dentro del zip. ¿Es una exportación de Rise?');
