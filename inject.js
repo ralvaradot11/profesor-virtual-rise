@@ -21,10 +21,6 @@
     '  <style id="pv-mobile-fix">',
     '    #pv-widget-container,#pv-chat-open-container,#pv-chat-bubble{pointer-events:none!important}',
     '    #pv-widget-button,#pv-bubble-close,#pv-chat-window,#pv-buo-large-container{pointer-events:auto!important}',
-    '    @media (max-width:600px){',
-    '      #pv-widget-button{width:64px!important;height:64px!important}',
-    '      #pv-chat-bubble{bottom:72px!important;width:140px!important;padding:10px!important;font-size:13px!important}',
-    '    }',
     '  </style>'
   ].join('\n');
 
